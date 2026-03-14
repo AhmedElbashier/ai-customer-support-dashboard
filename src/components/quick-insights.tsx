@@ -55,7 +55,7 @@ Customer: Yes, it's john.doe@example.com. Please fix this soon, I need to access
           </div>
         </div>
       </CardHeader>
-      <CardContent className="grid gap-8 lg:grid-cols-2">
+      <CardContent className="grid gap-6 lg:gap-8 grid-cols-1 lg:grid-cols-2">
         <div className="space-y-5">
           <div className="space-y-3">
             <label className="text-sm font-semibold tracking-wide flex items-center gap-2 text-foreground/90 uppercase">

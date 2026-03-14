@@ -60,11 +60,13 @@ const agents = [
 export default function AgentPerformance() {
   return (
     <>
-      <Header title="Agent Performance" />
-      <main className="flex-1 overflow-y-auto px-8 py-8 space-y-8 bg-gradient-to-b from-background to-background/50">
+      <div className="hidden md:block">
+        <Header title="Agent Performance" />
+      </div>
+      <main className="flex-1 overflow-y-auto px-4 md:px-8 py-6 md:py-8 space-y-8 bg-gradient-to-b from-background to-background/50">
         <div className="flex flex-col gap-2">
-          <h2 className="text-3xl font-bold tracking-tight">Performance Metrics</h2>
-          <p className="text-muted-foreground text-sm">Monitor team resolution trends and individual agent efficiency scores.</p>
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Performance Metrics</h2>
+          <p className="text-muted-foreground text-xs md:text-sm">Monitor team resolution trends and individual agent efficiency scores.</p>
         </div>
 
         {/* 7-Day Resolution Trend Chart */}
@@ -118,7 +120,7 @@ export default function AgentPerformance() {
         </Card>
 
         {/* Agent Scorecards Grid */}
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
           {agents.map((agent) => (
             <Card key={agent.id} className="rounded-xl border-border bg-card shadow-sm hover:shadow-lg hover:border-[oklch(0.6_0.15_150)/0.3] transition-all duration-300">
               <CardContent className="p-6">

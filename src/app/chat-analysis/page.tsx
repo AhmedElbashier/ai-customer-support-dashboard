@@ -67,22 +67,24 @@ export default function ChatAnalysis() {
 
   return (
     <>
-      <Header title="Chat Analysis" />
-      <main className="flex-1 overflow-y-auto px-8 py-8 space-y-6 bg-gradient-to-b from-background to-background/50">
+      <div className="hidden md:block">
+        <Header title="Chat Analysis" />
+      </div>
+      <main className="flex-1 overflow-y-auto px-4 md:px-8 py-6 md:py-8 space-y-6 bg-gradient-to-b from-background to-background/50">
         <div className="flex flex-col gap-2">
-          <h2 className="text-3xl font-bold tracking-tight">Chat Analysis</h2>
-          <p className="text-muted-foreground text-sm">Review recent agent interactions and Gemini AI sentiments.</p>
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Chat Analysis</h2>
+          <p className="text-muted-foreground text-xs md:text-sm">Review recent agent interactions and Gemini AI sentiments.</p>
         </div>
 
-        <div className="rounded-2xl border border-border bg-card/60 backdrop-blur-md shadow-lg overflow-hidden">
-          <Table>
+        <div className="rounded-2xl border border-border bg-card/60 backdrop-blur-md shadow-lg overflow-x-auto">
+          <Table className="min-w-[600px] md:min-w-full">
             <TableHeader className="bg-muted/30">
               <TableRow className="border-border">
                 <TableHead className="w-[120px] text-foreground font-medium">Chat ID</TableHead>
                 <TableHead className="text-foreground font-medium">Customer Name</TableHead>
                 <TableHead className="text-foreground font-medium">AI Sentiment</TableHead>
-                <TableHead className="text-foreground font-medium">Status</TableHead>
-                <TableHead className="text-foreground font-medium">Date</TableHead>
+                <TableHead className="hidden md:table-cell text-foreground font-medium">Status</TableHead>
+                <TableHead className="hidden lg:table-cell text-foreground font-medium">Date</TableHead>
                 <TableHead className="text-right text-foreground font-medium">Action</TableHead>
               </TableRow>
             </TableHeader>
@@ -103,25 +105,27 @@ export default function ChatAnalysis() {
                       {chat.sentiment}
                     </Badge>
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="hidden md:table-cell">
                     <Badge variant="secondary" className="bg-secondary/40">
                       {chat.status}
                     </Badge>
                   </TableCell>
-                  <TableCell className="text-muted-foreground">{chat.date}</TableCell>
+                  <TableCell className="hidden lg:table-cell text-muted-foreground">{chat.date}</TableCell>
                   <TableCell className="text-right">
                     <Sheet>
-                      <SheetTrigger asChild>
-                        <Button 
-                          variant="ghost" 
-                          size="sm" 
-                          onClick={() => setSelectedChat(chat)}
-                          className="hover:bg-primary/20 hover:text-primary transition-colors"
-                        >
-                          View Details
-                        </Button>
+                      <SheetTrigger 
+                        render={
+                          <Button 
+                            variant="ghost" 
+                            size="sm" 
+                            onClick={() => setSelectedChat(chat)}
+                            className="hover:bg-primary/20 hover:text-primary transition-colors"
+                          />
+                        }
+                      >
+                        View Details
                       </SheetTrigger>
-                      <SheetContent className="w-[400px] sm:w-[540px] border-l-border bg-card/95 backdrop-blur-xl sm:max-w-xl">
+                      <SheetContent side="bottom" className="w-full sm:w-[540px] md:side-right border-t-border md:border-t-0 md:border-l-border bg-card/95 backdrop-blur-xl sm:max-w-xl max-h-[90vh] md:max-h-full overflow-y-auto rounded-t-2xl md:rounded-t-none">
                         <SheetHeader className="pb-6 border-b border-border">
                           <SheetTitle className="flex items-center gap-2">
                             <FileText className="h-5 w-5 text-primary" />
