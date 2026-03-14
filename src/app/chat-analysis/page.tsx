@@ -95,9 +95,9 @@ export default function ChatAnalysis() {
                     <Badge 
                       variant="outline"
                       className={
-                        chat.sentiment === "Positive" ? "border-emerald-500/30 text-emerald-400 bg-emerald-500/10" :
-                        chat.sentiment === "Negative" ? "border-red-500/30 text-red-400 bg-red-500/10" : 
-                        "border-blue-500/30 text-blue-400 bg-blue-500/10"
+                        chat.sentiment === "Positive" ? "bg-[oklch(0.3_0.1_150)] text-[oklch(0.8_0.15_150)] border-[oklch(0.3_0.1_150)]" :
+                        chat.sentiment === "Negative" ? "bg-[oklch(0.3_0.1_25)] text-[oklch(0.7_0.2_25)] border-[oklch(0.3_0.1_25)]" : 
+                        "bg-[oklch(0.3_0.05_250)] text-[oklch(0.8_0.05_250)] border-[oklch(0.3_0.05_250)]"
                       }
                     >
                       {chat.sentiment}
@@ -148,9 +148,9 @@ export default function ChatAnalysis() {
                               <Badge 
                                 variant="outline"
                                 className={
-                                  selectedChat.sentiment === "Positive" ? "border-emerald-500/50 text-emerald-400 bg-emerald-500/10 shadow-[0_0_10px_rgba(16,185,129,0.2)]" :
-                                  selectedChat.sentiment === "Negative" ? "border-red-500/50 text-red-400 bg-red-500/10 shadow-[0_0_10px_rgba(239,68,68,0.2)]" : 
-                                  "border-blue-500/50 text-blue-400 bg-blue-500/10"
+                                  selectedChat.sentiment === "Positive" ? "bg-[oklch(0.3_0.1_150)] text-[oklch(0.8_0.15_150)] border-[oklch(0.3_0.1_150)] shadow-[0_0_10px_oklch(0.7_0.2_150/0.2)]" :
+                                  selectedChat.sentiment === "Negative" ? "bg-[oklch(0.3_0.1_25)] text-[oklch(0.7_0.2_25)] border-[oklch(0.3_0.1_25)] shadow-[0_0_10px_oklch(0.7_0.2_25/0.2)]" : 
+                                  "bg-[oklch(0.3_0.05_250)] text-[oklch(0.8_0.05_250)] border-[oklch(0.3_0.05_250)]"
                                 }
                               >
                                 {selectedChat.sentiment}

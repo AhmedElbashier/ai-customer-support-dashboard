@@ -120,7 +120,7 @@ export default function AgentPerformance() {
         {/* Agent Scorecards Grid */}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {agents.map((agent) => (
-            <Card key={agent.id} className="rounded-xl border-border bg-card shadow-sm hover:shadow-lg hover:shadow-primary/5 transition-all duration-300">
+            <Card key={agent.id} className="rounded-xl border-border bg-card shadow-sm hover:shadow-lg hover:border-[oklch(0.6_0.15_150)/0.3] transition-all duration-300">
               <CardContent className="p-6">
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-4">
@@ -161,8 +161,11 @@ export default function AgentPerformance() {
                   <Progress 
                     value={agent.efficiencyScore} 
                     className="h-2 bg-muted/40" 
-                    // Dynamic coloring based on score handled implicitly by Tailwind utility in actual production, 
-                    // Shadcn Progress uses bg-primary. For simplicity, we stick to default primary progress bar.
+                    indicatorClassName={
+                      agent.efficiencyScore >= 80 
+                        ? "bg-[oklch(0.7_0.2_150)] drop-shadow-[0_0_8px_oklch(0.7_0.2_150/0.5)]" 
+                        : "bg-[oklch(0.7_0.15_60)] drop-shadow-[0_0_8px_oklch(0.7_0.15_60/0.5)]"
+                    }
                   />
                 </div>
               </CardContent>
