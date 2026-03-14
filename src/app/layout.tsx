@@ -13,8 +13,27 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI Support Dashboard",
-  description: "AI-Powered Customer Support Dashboard",
+  title: {
+    default: "AI Support Dashboard | Next.js 15 & Gemini AI",
+    template: "%s | AI Support Dashboard",
+  },
+  description: "A professional Customer Support Dashboard powered by Next.js 15, Recharts, and Google Gemini AI for real-time sentiment analysis and chat insights.",
+  keywords: ["Next.js 15", "Gemini AI", "Dashboard", "Customer Support", "Tailwind CSS", "Shadcn UI", "Recharts", "SaaS", "Dashboard UI"],
+  authors: [{ name: "Ahmed ELBASHIER" }],
+  creator: "Ahmed ELBASHIER",
+  openGraph: {
+    title: "AI Support Dashboard | Next.js 15 Portfolio",
+    description: "Real-time AI customer support analytics & sentiment detection.",
+    type: "website",
+    locale: "en_US",
+    siteName: "AI Support Dashboard",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AI Support Dashboard | Next.js 15",
+    description: "A high-performance AI integration dashboard built with Next.js 15 and Gemini AI.",
+    creator: "@ahmed_elbashier",
+  },
 };
 
 export default function RootLayout({
