@@ -16,7 +16,7 @@ export async function generateAiInsights() {
 
   try {
     const genAI = new GoogleGenerativeAI(apiKey);
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
+    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
     const prompt = `Analyze the following customer support dashboard metrics and provide a 2 sentence executive insight:
 - Total Conversations: 14,235
