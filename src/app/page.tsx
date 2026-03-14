@@ -2,6 +2,7 @@ import { Sidebar } from "@/components/sidebar";
 import { DashboardCards } from "@/components/dashboard-cards";
 import { DashboardCharts } from "@/components/dashboard-charts";
 import { AiInsights } from "@/components/ai-insights";
+import { QuickInsights } from "@/components/quick-insights";
 import { Bell, Search, UserCircle } from "lucide-react";
 import { Input } from "@/components/ui/input";
 
@@ -43,6 +44,11 @@ export default function Home() {
 
           <AiInsights />
           <DashboardCards />
+          
+          <div className="mt-8">
+            <QuickInsights />
+          </div>
+
           <DashboardCharts />
         </main>
       </div>
