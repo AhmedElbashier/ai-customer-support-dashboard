@@ -11,7 +11,7 @@ export async function POST(req: Request) {
 
     const apiKey = process.env.GEMINI_API_KEY;
 
-    if (!apiKey) {
+    if (!apiKey || apiKey === "your_google_gemini_api_key_here" || apiKey.startsWith("your_")) {
       // Mock data for UI testing if no API key is provided
       await new Promise(resolve => setTimeout(resolve, 1500));
       return NextResponse.json({

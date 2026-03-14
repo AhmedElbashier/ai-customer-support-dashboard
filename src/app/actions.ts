@@ -5,7 +5,7 @@ import { GoogleGenerativeAI } from "@google/generative-ai";
 export async function generateAiInsights() {
   const apiKey = process.env.GEMINI_API_KEY;
 
-  if (!apiKey) {
+  if (!apiKey || apiKey.startsWith("your_")) {
     // Return mock data if no key is provided, ensuring dashboard still works
     return {
       success: true,

@@ -42,7 +42,7 @@ export function DashboardCharts() {
         </CardHeader>
         <CardContent className="pl-2">
           <div className="h-[300px] w-full mt-4">
-            <ResponsiveContainer width="100%" height="100%">
+            <ResponsiveContainer width="100%" height={300}>
               <BarChart data={barData}>
                 <XAxis
                   dataKey="name"
@@ -85,7 +85,7 @@ export function DashboardCharts() {
         </CardHeader>
         <CardContent>
           <div className="h-[300px] w-full mt-4 flex justify-center items-center">
-            <ResponsiveContainer width="100%" height="100%">
+            <ResponsiveContainer width="100%" height={300}>
               <PieChart>
                 <Pie
                   data={pieData}
