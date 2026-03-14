@@ -13,19 +13,23 @@ import { Bot, Save, Globe, Paintbrush, MessageSquare, AlertCircle } from "lucide
 export default function Settings() {
   return (
     <>
-      <Header title="Settings" />
-      <main className="flex-1 overflow-y-auto px-8 py-8 space-y-8 bg-gradient-to-b from-background to-background/50">
+      <div className="hidden md:block">
+        <Header title="Settings" />
+      </div>
+      <main className="flex-1 overflow-y-auto px-4 md:px-8 py-6 md:py-8 space-y-8 bg-gradient-to-b from-background to-background/50">
         <div className="flex flex-col gap-2">
-          <h2 className="text-3xl font-bold tracking-tight">Workspace Settings</h2>
-          <p className="text-muted-foreground text-sm">Manage your AI configurations, styling, and third-party integrations.</p>
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Workspace Settings</h2>
+          <p className="text-muted-foreground text-xs md:text-sm">Manage your AI configurations, styling, and third-party integrations.</p>
         </div>
 
         <Tabs defaultValue="ai" className="w-full max-w-4xl space-y-6">
-          <TabsList className="bg-card border border-border">
-            <TabsTrigger value="ai" className="gap-2"><Bot className="h-4 w-4"/> AI Configuration</TabsTrigger>
-            <TabsTrigger value="general" className="gap-2"><Globe className="h-4 w-4"/> General</TabsTrigger>
-            <TabsTrigger value="integrations" className="gap-2"><MessageSquare className="h-4 w-4"/> Integrations</TabsTrigger>
-          </TabsList>
+          <div className="overflow-x-auto pb-2 -mx-4 px-4 md:mx-0 md:px-0 scrollbar-hide">
+            <TabsList className="bg-card border border-border inline-flex min-w-max">
+              <TabsTrigger value="ai" className="gap-2"><Bot className="h-4 w-4"/> AI Configuration</TabsTrigger>
+              <TabsTrigger value="general" className="gap-2"><Globe className="h-4 w-4"/> General</TabsTrigger>
+              <TabsTrigger value="integrations" className="gap-2"><MessageSquare className="h-4 w-4"/> Integrations</TabsTrigger>
+            </TabsList>
+          </div>
 
           {/* AI Settings Tab */}
           <TabsContent value="ai">
@@ -76,8 +80,8 @@ export default function Settings() {
                   <p className="text-xs text-muted-foreground">Higher strictness causes the AI to flag marginally neutral transcripts as negative to guarantee agent review.</p>
                 </div>
               </CardContent>
-              <CardFooter className="bg-muted/20 border-t border-border rounded-b-xl py-4 flex justify-end">
-                <Button className="gap-2 shadow-primary/20 shadow-md">
+              <CardFooter className="bg-muted/20 border-t border-border rounded-b-xl py-4 flex flex-col sm:flex-row justify-end gap-3">
+                <Button className="w-full sm:w-auto gap-2 shadow-primary/20 shadow-md">
                   <Save className="h-4 w-4" /> Save AI Configuration
                 </Button>
               </CardFooter>
@@ -116,7 +120,7 @@ export default function Settings() {
                   </select>
                 </div>
 
-                <div className="flex items-center justify-between pt-6 border-t border-border/50">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-6 border-t border-border/50">
                   <div className="space-y-0.5">
                     <Label className="flex items-center gap-2"><Paintbrush className="h-4 w-4 text-emerald-500" /> Emerald Dark Theme</Label>
                     <p className="text-sm text-muted-foreground">Force visual style across all agent portals.</p>
@@ -124,8 +128,8 @@ export default function Settings() {
                   <Switch defaultChecked />
                 </div>
               </CardContent>
-              <CardFooter className="bg-muted/20 border-t border-border rounded-b-xl py-4 flex justify-end">
-                <Button className="gap-2 shadow-primary/20 shadow-md">
+              <CardFooter className="bg-muted/20 border-t border-border rounded-b-xl py-4 flex flex-col sm:flex-row justify-end gap-3">
+                <Button className="w-full sm:w-auto gap-2 shadow-primary/20 shadow-md">
                   <Save className="h-4 w-4" /> Save Profile
                 </Button>
               </CardFooter>
@@ -134,7 +138,7 @@ export default function Settings() {
 
           {/* Integrations Tab */}
           <TabsContent value="integrations">
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {[
                 { name: "Slack", status: "Connected", description: "Route escalated tickets directly to Slack channels.", active: true },
                 { name: "Zendesk", status: "Not Connected", description: "Sync transcript summaries to Zendesk tickets.", active: false },
