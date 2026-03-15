@@ -11,7 +11,7 @@ A professional, aesthetic, and highly functional AI Customer Support Dashboard b
 
 **🔗 [View Live Application](https://ai-customer-support-dashboard-ruby.vercel.app/)**
 
-**👨‍💻 Created by Ahmed Elbashier** | [Hire me on Upwork](https://www.upwork.com/freelancers/~015f3febeb0636cf47)
+**👨‍💻 Created by Ahmed Elbashier** | [Hire me on Upwork](https://www.upwork.com/freelancers/~011455e4eedbe5599e)
 
 ## ✨ Key Features
 
