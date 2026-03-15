@@ -1,5 +1,6 @@
 # 🚀 AI-Powered Customer Support Dashboard
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-black?style=for-the-badge&logo=vercel&logoColor=white)](https://ai-customer-support-dashboard-ruby.vercel.app/)
 ![Next.js](https://img.shields.io/badge/Next.js%2015-black?style=for-the-badge&logo=next.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
@@ -7,6 +8,10 @@
 ![Shadcn UI](https://img.shields.io/badge/Shadcn%20UI-000000?style=for-the-badge&logo=shadcnui&logoColor=white)
 
 A professional, aesthetic, and highly functional AI Customer Support Dashboard built with modern web technologies. This dashboard empowers support agents with intelligent insights, chat sentiment analysis, and real-time metrics, all securely processed by Google's Gemini AI.
+
+**🔗 [View Live Application](https://ai-customer-support-dashboard-ruby.vercel.app/)**
+
+**👨‍💻 Created by Ahmed Elbashier** | [Hire me on Upwork](https://www.upwork.com/freelancers/~015f3febeb0636cf47)
 
 ## ✨ Key Features
 
