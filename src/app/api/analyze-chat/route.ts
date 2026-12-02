@@ -1,13 +1,22 @@
 import { NextResponse } from "next/server";
 import { GoogleGenerativeAI } from "@google/generative-ai";
+import { parseChatAnalysis, readTranscript } from "@/lib/chat-analysis";
 
 export async function POST(req: Request) {
   try {
-    const { transcript } = await req.json();
-
-    if (!transcript) {
-      return NextResponse.json({ error: "Transcript is required" }, { status: 400 });
+    let body: unknown;
+    try {
+      body = await req.json();
+    } catch {
+      // Malformed or empty body is a client error, not a 500.
+      return NextResponse.json({ error: "Request body must be JSON" }, { status: 400 });
     }
+
+    const check = readTranscript(body);
+    if (!check.ok) {
+      return NextResponse.json({ error: check.error }, { status: 400 });
+    }
+    const { transcript } = check;
 
     const apiKey = process.env.GEMINI_API_KEY;
 
@@ -38,17 +47,16 @@ ${transcript}`;
     const result = await model.generateContent(prompt);
     const text = result.response.text();
     
-    // Parse the JSON output safely
-    try {
-      const data = JSON.parse(text);
+    // Only pass a well-formed { summary, sentiment, suggestedResponse } to the UI.
+    const data = parseChatAnalysis(text);
+    if (data) {
       return NextResponse.json(data);
-    } catch (parseError) {
-      return NextResponse.json({ 
-        summary: text.substring(0, 100) + "...", 
-        sentiment: "Neutral", 
-        suggestedResponse: "Failed to parse AI response. Please ensure your transcript is clear." 
-      });
     }
+    return NextResponse.json({
+      summary: text.length > 100 ? text.substring(0, 100) + "..." : text,
+      sentiment: "Neutral",
+      suggestedResponse: "Failed to parse AI response. Please ensure your transcript is clear."
+    });
   } catch (error) {
     console.error("Error analyzing chat:", error);
     return NextResponse.json({ error: "Failed to analyze chat" }, { status: 500 });

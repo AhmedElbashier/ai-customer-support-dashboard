@@ -46,12 +46,26 @@ npm run dev                    # http://localhost:3000
 | `GEMINI_API_KEY` | no | Without it, the API returns a canned demo analysis |
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY` | no | Reserved; authentication is not wired up yet |
 
+### Request and response handling
+
+`POST /api/analyze-chat` returns `400` for a malformed JSON body, a missing/blank/non-string
+`transcript`, or a transcript over 20,000 characters. The model output is accepted only if it is a JSON
+object with non-empty `summary` and `suggestedResponse` and a `sentiment` of Positive/Negative/Neutral
+(case-insensitive, normalized; a ```` ```json ```` fence is stripped). Anything else falls back to a
+Neutral "failed to parse" result instead of being passed to the UI as-is.
+
+```bash
+npm test          # node --test, no extra dependencies (Node 22.18+ / 24 for TS type stripping)
+npm run typecheck
+```
+
 ## Project structure
 
 ```
 src/app/page.tsx                     overview (cards, charts, AI insight)
 src/app/chat-analysis/page.tsx       transcript analysis UI
-src/app/api/analyze-chat/route.ts    Gemini call + JSON parsing + fallback
+src/app/api/analyze-chat/route.ts    Gemini call + fallback
+src/lib/chat-analysis.ts             request validation + response parsing (unit tested)
 src/app/actions.ts                   server action for AI insights
 src/app/agent-performance/page.tsx   agent stats (sample data)
 src/components/                      sidebar, header, cards, charts, mobile nav
@@ -59,9 +73,8 @@ src/components/                      sidebar, header, cards, charts, mobile nav
 
 ## Roadmap
 
-- Validate the Gemini response with a schema (zod) instead of a bare `JSON.parse`.
 - Connect metrics to a real source (e.g. a contact-center reporting API) behind a data-access layer.
-- Add unit tests for the route handler and a GitHub Actions workflow.
+- Add a GitHub Actions workflow running `npm run typecheck`, `npm test` and `npm run build`.
 
 ## License
 
