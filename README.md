@@ -57,7 +57,12 @@ Neutral "failed to parse" result instead of being passed to the UI as-is.
 ```bash
 npm test          # node --test, no extra dependencies (Node 22.18+ / 24 for TS type stripping)
 npm run typecheck
+npm run lint
 ```
+
+GitHub Actions (`.github/workflows/ci.yml`) runs lint, typecheck, tests and a production build on Node 24
+for every push to `main` and every pull request. No secrets are needed: without `GEMINI_API_KEY` the app
+uses its demo responses.
 
 ## Project structure
 
@@ -74,7 +79,6 @@ src/components/                      sidebar, header, cards, charts, mobile nav
 ## Roadmap
 
 - Connect metrics to a real source (e.g. a contact-center reporting API) behind a data-access layer.
-- Add a GitHub Actions workflow running `npm run typecheck`, `npm test` and `npm run build`.
 
 ## License
 

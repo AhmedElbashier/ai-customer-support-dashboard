@@ -151,7 +151,7 @@ Customer: Yes, it's john.doe@example.com. Please fix this soon, I need to access
                 <div className="rounded-xl border border-primary/30 bg-primary/10 p-5 shadow-inner backdrop-blur-sm relative">
                   <div className="absolute left-0 top-0 bottom-0 w-1 bg-primary/50 rounded-l-xl"></div>
                   <p className="text-[13.5px] font-medium text-emerald-100 italic leading-relaxed">
-                    "{result.suggestedResponse}"
+                    &ldquo;{result.suggestedResponse}&rdquo;
                   </p>
                 </div>
               </div>

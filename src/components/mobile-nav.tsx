@@ -3,17 +3,17 @@
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetHeader } from "@/components/ui/sheet";
 import { Menu, Search, Bot } from "lucide-react";
 import { Sidebar } from "@/components/sidebar";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 
 export function MobileNav() {
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
-
-  // Close sheet on navigation
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  // Remember which route the sheet was opened on. Once the route changes
+  // (a link in the sheet was followed), `open` is false again without a
+  // setState in an effect, so there is no extra render with a stale sheet.
+  const [openedOn, setOpenedOn] = useState<string | null>(null);
+  const open = openedOn === pathname;
+  const setOpen = (next: boolean) => setOpenedOn(next ? pathname : null);
 
   return (
     <div className="flex h-16 shrink-0 items-center justify-between border-b border-border bg-card/95 backdrop-blur-md px-4 shadow-sm md:hidden sticky top-0 z-50">
