@@ -83,6 +83,22 @@ test("parseChatAnalysis accepts a UTF-8 BOM and fenced JSON wrapped in prose", (
   );
 });
 
+test("parseChatAnalysis keeps triple backticks that appear inside JSON string values", () => {
+  const payload = {
+    summary: "Locked out after reset.",
+    sentiment: "Negative",
+    suggestedResponse: "Try ```reset``` then retry.",
+  };
+  const json = JSON.stringify(payload);
+
+  assert.deepEqual(parseChatAnalysis(json), payload);
+  assert.deepEqual(parseChatAnalysis(`\`\`\`json\n${json}\n\`\`\``), payload);
+  assert.deepEqual(
+    parseChatAnalysis(`Here you go:\n\`\`\`json\n${json}\n\`\`\`\nThanks.`),
+    payload,
+  );
+});
+
 test("parseChatAnalysis returns null for non-JSON, arrays and missing/invalid fields", () => {
   assert.equal(parseChatAnalysis("Sure! Here is the analysis..."), null);
   assert.equal(parseChatAnalysis("[]"), null);

@@ -61,15 +61,59 @@ function stripBom(text: string): string {
   return text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
 }
 
+function looksLikeJson(text: string): boolean {
+  try {
+    JSON.parse(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const FENCE_LINE = /^\s*```[a-zA-Z0-9]*\s*$/;
+
+/**
+ * Pulls the body of a markdown fence whose delimiters are whole lines.
+ * Uses the last closing fence so backticks inside JSON strings are kept.
+ */
+function extractLineFencedBlock(text: string): string | null {
+  const lines = text.split(/\r?\n/);
+  let start = -1;
+  for (let i = 0; i < lines.length; i++) {
+    if (FENCE_LINE.test(lines[i])) {
+      start = i;
+      break;
+    }
+  }
+  if (start === -1) return null;
+
+  let end = -1;
+  for (let i = lines.length - 1; i > start; i--) {
+    if (FENCE_LINE.test(lines[i])) {
+      end = i;
+      break;
+    }
+  }
+  if (end === -1) return null;
+  return stripBom(lines.slice(start + 1, end).join("\n")).trim();
+}
+
 /**
  * Removes a ```json ... ``` (or bare ```) fence the model sometimes adds despite the JSON mime type.
  * Also strips a leading BOM and extracts a fenced block when brief prose wraps the fence.
+ * Already-valid JSON is returned unchanged so ``` inside string values is preserved.
  */
 export function stripCodeFence(text: string): string {
   const cleaned = stripBom(text).trim();
-  // Prefer a fenced block even when the model adds a short lead-in / trailing sentence.
-  const m = cleaned.match(/```[a-zA-Z]*\s*\n?([\s\S]*?)\n?```/);
-  return m ? stripBom(m[1]).trim() : cleaned;
+  if (looksLikeJson(cleaned)) return cleaned;
+
+  // Whole-string fence (optional newlines around the payload).
+  const whole = cleaned.match(/^```[a-zA-Z0-9]*\s*\n?([\s\S]*)\n?```$/);
+  if (whole) return stripBom(whole[1]).trim();
+
+  // Prose before/after a line-delimited fence.
+  const extracted = extractLineFencedBlock(cleaned);
+  return extracted ?? cleaned;
 }
 
 /**
