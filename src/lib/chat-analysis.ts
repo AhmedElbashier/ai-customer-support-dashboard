@@ -45,10 +45,31 @@ export function normalizeSentiment(value: unknown): Sentiment | null {
   return SENTIMENTS.find((s) => s.toLowerCase() === v) ?? null;
 }
 
-/** Removes a ```json ... ``` (or bare ```) fence the model sometimes adds despite the JSON mime type. */
+/**
+ * True when GEMINI_API_KEY looks like a real key (trimmed, non-empty, not a `your_*` placeholder).
+ */
+export function hasUsableGeminiKey(apiKey: string | undefined): apiKey is string {
+  if (apiKey === undefined) return false;
+  const trimmed = apiKey.trim();
+  if (trimmed === "") return false;
+  if (trimmed.toLowerCase().startsWith("your_")) return false;
+  return true;
+}
+
+/** Strip a leading UTF-8 BOM so JSON.parse does not fail on otherwise-valid model output. */
+function stripBom(text: string): string {
+  return text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
+}
+
+/**
+ * Removes a ```json ... ``` (or bare ```) fence the model sometimes adds despite the JSON mime type.
+ * Also strips a leading BOM and extracts a fenced block when brief prose wraps the fence.
+ */
 export function stripCodeFence(text: string): string {
-  const m = text.trim().match(/^```[a-zA-Z]*\s*\n?([\s\S]*?)\n?```$/);
-  return m ? m[1].trim() : text.trim();
+  const cleaned = stripBom(text).trim();
+  // Prefer a fenced block even when the model adds a short lead-in / trailing sentence.
+  const m = cleaned.match(/```[a-zA-Z]*\s*\n?([\s\S]*?)\n?```/);
+  return m ? stripBom(m[1]).trim() : cleaned;
 }
 
 /**

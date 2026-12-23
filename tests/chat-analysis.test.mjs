@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   MAX_TRANSCRIPT_CHARS,
+  hasUsableGeminiKey,
   normalizeSentiment,
   parseChatAnalysis,
   readTranscript,
@@ -36,10 +37,26 @@ test("normalizeSentiment maps case/whitespace variants and rejects others", () =
   assert.equal(normalizeSentiment(1), null);
 });
 
+test("hasUsableGeminiKey rejects missing, blank and your_* placeholders", () => {
+  assert.equal(hasUsableGeminiKey(undefined), false);
+  assert.equal(hasUsableGeminiKey(""), false);
+  assert.equal(hasUsableGeminiKey("   "), false);
+  assert.equal(hasUsableGeminiKey("your_google_gemini_api_key_here"), false);
+  assert.equal(hasUsableGeminiKey("YOUR_API_KEY"), false);
+  assert.equal(hasUsableGeminiKey("  your_secret  "), false);
+  assert.equal(hasUsableGeminiKey("AIzaSyRealLookingKey123"), true);
+  assert.equal(hasUsableGeminiKey("  AIzaSyRealLookingKey123  "), true);
+});
+
 test("stripCodeFence removes ```json fences and leaves plain JSON alone", () => {
   assert.equal(stripCodeFence('```json\n{"a":1}\n```'), '{"a":1}');
   assert.equal(stripCodeFence('```\n{"a":1}\n```'), '{"a":1}');
   assert.equal(stripCodeFence(' {"a":1} '), '{"a":1}');
+  assert.equal(stripCodeFence('\uFEFF{"a":1}'), '{"a":1}');
+  assert.equal(
+    stripCodeFence('Here is the JSON:\n```json\n{"a":1}\n```\nHope that helps.'),
+    '{"a":1}',
+  );
 });
 
 test("parseChatAnalysis returns a normalized analysis for valid output", () => {
@@ -49,6 +66,21 @@ test("parseChatAnalysis returns a normalized analysis for valid output", () => {
     sentiment: "Negative",
     suggestedResponse: "Sorry, checking now.",
   });
+});
+
+test("parseChatAnalysis accepts a UTF-8 BOM and fenced JSON wrapped in prose", () => {
+  const payload = {
+    summary: "Locked out after reset.",
+    sentiment: "Negative",
+    suggestedResponse: "Sorry, checking now.",
+  };
+  const json = JSON.stringify(payload);
+
+  assert.deepEqual(parseChatAnalysis(`\uFEFF${json}`), payload);
+  assert.deepEqual(
+    parseChatAnalysis(`Sure — here you go:\n\`\`\`json\n${json}\n\`\`\`\nLet me know if you need more.`),
+    payload,
+  );
 });
 
 test("parseChatAnalysis returns null for non-JSON, arrays and missing/invalid fields", () => {
