@@ -1,11 +1,12 @@
 "use server";
 
 import { GoogleGenerativeAI } from "@google/generative-ai";
+import { hasUsableGeminiKey } from "@/lib/chat-analysis";
 
 export async function generateAiInsights() {
   const apiKey = process.env.GEMINI_API_KEY;
 
-  if (!apiKey || apiKey.startsWith("your_")) {
+  if (!hasUsableGeminiKey(apiKey)) {
     // Return mock data if no key is provided, ensuring dashboard still works
     return {
       success: true,
