@@ -10,12 +10,25 @@ export function AiInsights() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let cancelled = false;
+
     async function fetchInsights() {
-      const response = await generateAiInsights();
-      setInsight(response.insights);
-      setLoading(false);
+      try {
+        const response = await generateAiInsights();
+        if (cancelled) return;
+        setInsight(response.insights);
+      } catch {
+        if (cancelled) return;
+        setInsight("Failed to generate insights. Please try again.");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
     }
+
     fetchInsights();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return (
